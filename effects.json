@@ -1,51 +1,247 @@
 {
-  "updated": "2026-12-09",
-  "categories": [
-    { "id": "portrait", "title_ru": "Портреты", "title_en": "Portraits" },
-    { "id": "style", "title_ru": "Стили", "title_en": "Styles" },
-    { "id": "fun", "title_ru": "Весёлое", "title_en": "Fun" }
-  ],
-  "effects": [
-    {
-      "id": "studio-portrait",
-      "category": "portrait",
-      "title_ru": "Студийный портрет",
-      "title_en": "Studio portrait",
-      "desc_ru": "Мягкий студийный свет, чистый фон, лицо остаётся вашим.",
-      "desc_en": "Soft studio light, clean backdrop, your face stays the same.",
-      "prompt": "Turn this photo into a professional studio portrait: soft key light, subtle rim light, seamless warm grey backdrop, natural skin texture. Keep the person's face, identity, hairstyle and expression exactly the same.",
-      "examples": [],
-      "source_url": "",
-      "author": "",
-      "likes": 0
-    },
-    {
-      "id": "watercolor",
-      "category": "style",
-      "title_ru": "Акварель",
-      "title_en": "Watercolor",
-      "desc_ru": "Фото превращается в акварельный рисунок на бумаге.",
-      "desc_en": "Your photo becomes a watercolor painting on paper.",
-      "prompt": "Repaint this photo as a delicate watercolor illustration on textured cotton paper, loose brush strokes, soft color bleeds, white paper showing through. Keep the composition and the people recognizable.",
-      "model": "openai/gpt-image-2.6-flare",
-      "examples": [],
-      "source_url": "",
-      "author": "",
-      "likes": 0
-    },
-    {
-      "id": "figurine",
-      "category": "fun",
-      "title_ru": "Коллекционная фигурка",
-      "title_en": "Collectible figurine",
-      "desc_ru": "Человек с фото становится фигуркой на столе рядом с коробкой.",
-      "desc_en": "The person becomes a figurine on a desk next to its box.",
-      "prompt": "Create a photorealistic 1/7 scale collectible figurine of the person in this photo, standing on a round clear acrylic base on a wooden desk, with its colorful retail box in the background. Keep the face and outfit faithful to the photo.",
-      "model": "google/gemini-nano-banana-2.1",
-      "examples": [],
-      "source_url": "",
-      "author": "",
-      "likes": 0
-    }
-  ]
+ "updated": "2026-12-09",
+ "categories": [
+  {
+   "id": "portrait",
+   "title_ru": "Портреты",
+   "title_en": "Portraits"
+  },
+  {
+   "id": "figurine",
+   "title_ru": "Фигурки",
+   "title_en": "Figurines"
+  },
+  {
+   "id": "style",
+   "title_ru": "Стили",
+   "title_en": "Art styles"
+  },
+  {
+   "id": "restore",
+   "title_ru": "Реставрация",
+   "title_en": "Restoration"
+  },
+  {
+   "id": "enhance",
+   "title_ru": "Улучшение",
+   "title_en": "Enhance"
+  },
+  {
+   "id": "collage",
+   "title_ru": "Коллажи и ракурсы",
+   "title_en": "Collages & angles"
+  },
+  {
+   "id": "photoshoot",
+   "title_ru": "Фотосессии",
+   "title_en": "Photoshoots"
+  },
+  {
+   "id": "product",
+   "title_ru": "Предметка",
+   "title_en": "Product shots"
+  }
+ ],
+ "effects": [
+  {
+   "id": "upscale-4k",
+   "category": "enhance",
+   "title_ru": "Апскейл 4K",
+   "title_en": "4K upscale",
+   "desc_ru": "Маленькое или мутное фото становится чётким в высоком разрешении.",
+   "desc_en": "A small or blurry photo becomes sharp and high-resolution.",
+   "prompt": "Using the uploaded photo, upscale it to a sharp, high-resolution 4K image. Recover fine detail and clean edges in hair, skin, fabric, text and textures, remove blur, pixelation, noise and compression artifacts. Do not change the composition, framing, colors, lighting, objects or background, and add nothing new. If there are people, keep their faces, features and expressions exactly the same so they stay fully recognizable. The result must look like the same photo taken with a high-quality modern camera.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G6or3cKXUAAmqNx?format=jpg&name=small",
+    "https://pbs.twimg.com/media/G6osHFYXMAAln-0?format=png&name=small",
+    "https://pbs.twimg.com/media/G6osJ0HW0AAV0Xw?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/NanoBanana/status/1993454741146521986",
+   "author": "@NanoBanana",
+   "likes": 10317
+  },
+  {
+   "id": "editorial-portrait",
+   "category": "portrait",
+   "title_ru": "Студийный портрет",
+   "title_en": "Editorial portrait",
+   "desc_ru": "Селфи превращается в студийный портрет на чёрном фоне.",
+   "desc_en": "Your selfie becomes a studio portrait on a black backdrop.",
+   "prompt": "Using the uploaded photo as the exact facial reference, create a hyperrealistic editorial studio portrait of the same person. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Soft studio key light from the side with a gentle, dim fill light and subtle side chiaroscuro that separates the person from the background. Plain, uniform black background with no texture. Medium close-up of head and shoulders, the person looking straight into the camera with a calm, natural expression. Natural skin with realistic pores and detail, neutral color correction, very sharp eyes, shallow depth of field, 85mm lens look, contemporary portrait photography, high resolution, 4:5 vertical framing. Avoid: cartoon or painted look, plastic or fake skin, distortions, artificial glow, visible background details, exaggerated smile.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/HGut1LsXAAAFIkk?format=jpg&name=small",
+    "https://pbs.twimg.com/media/HGut306aYAAZIAG?format=png&name=small"
+   ],
+   "source_url": "https://x.com/luisgarau_/status/2048303817436049524",
+   "author": "@luisgarau_",
+   "likes": 7613
+  },
+  {
+   "id": "isometric-figurine",
+   "category": "figurine",
+   "title_ru": "Мини-фигурка",
+   "title_en": "Mini figurine",
+   "desc_ru": "Вы становитесь крошечной реалистичной фигуркой на белом фоне.",
+   "desc_en": "You become a tiny realistic figurine on a white background.",
+   "prompt": "Using the uploaded photo, make a miniature, full-body, isometric, realistic figurine of this person, wearing the same outfit as in the photo and standing in a relaxed, natural pose. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Show the figurine from an isometric three-quarter view from slightly above, with lifelike materials, fine sculpted detail and a soft contact shadow under the feet. Plain pure white background, minimal and clean composition, nothing else in the frame, 4K resolution.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G-UJWU5XYAAS_kZ?format=jpg&name=small",
+    "https://pbs.twimg.com/media/G-NThNjaoAAOcXX?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/regyperlera/status/2010024069874512106",
+   "author": "@regyperlera",
+   "likes": 6571
+  },
+  {
+   "id": "restore-4k",
+   "category": "restore",
+   "title_ru": "Реставрация 4K",
+   "title_en": "Restore in 4K",
+   "desc_ru": "Старое повреждённое фото становится современным цветным снимком.",
+   "desc_en": "An old damaged photo becomes a modern full-color picture.",
+   "prompt": "Using the uploaded photo, faithfully restore it with high fidelity to the quality of a modern photograph, in full natural color, and upscale it to 4K. Repair scratches, cracks, creases, stains, fading and missing areas, remove noise and blur, and recover fine detail. Keep the composition, poses, clothing, background and every person's face, features and expression exactly as in the original so everyone stays fully recognizable. Do not add or remove people or objects.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G6wJc_cXwAAhhYn?format=jpg&name=small",
+    "https://pbs.twimg.com/media/G6wJh9pWwAAXU7N?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/NanoBanana/status/1993980476902527425",
+   "author": "@NanoBanana",
+   "likes": 6415
+  },
+  {
+   "id": "desk-figurine",
+   "category": "figurine",
+   "title_ru": "Фигурка с коробкой",
+   "title_en": "Boxed figurine",
+   "desc_ru": "Фото превращается в коллекционную фигурку на столе с коробкой.",
+   "desc_en": "Your photo turns into a collectible figurine on a desk with its box.",
+   "prompt": "Using the uploaded photo, create a 1/7 scale commercial collectible figurine of the people (or pet, or main subject) in the picture, in a realistic style and a real environment. Keep their faces, features, hairstyle, outfit and pose faithful to the photo so they stay fully recognizable. The figurine stands on a round transparent acrylic base with no text, placed on a computer desk. The computer monitor behind it shows the 3D modeling process of this same figurine. Next to the monitor stands a toy packaging box in the style of high-end collectible figures, printed with original flat two-dimensional illustrations of the same subject. Realistic photo, natural indoor light, shallow depth of field.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/Gzy4V72WwAA7PRR?format=jpg&name=small",
+    "https://pbs.twimg.com/media/Gzy4d2ka0AAtnQV?format=jpg&name=small",
+    "https://pbs.twimg.com/media/Gzy4h2qXUAA3FA5?format=jpg&name=small",
+    "https://pbs.twimg.com/media/Gzy4oMyWwAAmyWW?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/GeminiApp/status/1962647019090256101",
+   "author": "@GeminiApp",
+   "likes": 6300
+  },
+  {
+   "id": "profile-photo",
+   "category": "portrait",
+   "title_ru": "Фото профиля",
+   "title_en": "Profile photo",
+   "desc_ru": "Селфи становится деловым фото в пиджаке на бордовом фоне.",
+   "desc_en": "Your selfie becomes a professional blazer photo on a burgundy backdrop.",
+   "prompt": "Using the uploaded photo, create a professional, high-resolution profile photo of the same person, maintaining the exact facial structure, identity and key features. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Frame from the chest up with ample headroom, the person looking directly at the camera. Style them for a professional studio shoot in a premium smart-casual blazer in subtle charcoal gray. Solid deep burgundy studio background. Shot from a slightly high angle with bright, airy, soft diffused studio light gently illuminating the face and a subtle catchlight in the eyes. 85mm f/1.8 lens, shallow depth of field, crisp focus on the eyes, soft bokeh. Crisp fabric texture, individual hair strands, natural realistic skin. Confident, professional, approachable mood. Clean, bright, slightly warm and balanced color grading.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G6x00O_XIAASY0r?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/PavolRusnak/status/1994097306526994558",
+   "author": "@PavolRusnak",
+   "likes": 4638
+  },
+  {
+   "id": "street-collage",
+   "category": "collage",
+   "title_ru": "Стритвир-коллаж",
+   "title_en": "Streetwear collage",
+   "desc_ru": "Три уличных кадра с вами в одном журнальном коллаже.",
+   "desc_en": "Three street shots of you in one magazine-style collage.",
+   "prompt": "Using the uploaded photo, create a vertical 9:16 editorial poster-style collage of three photos of the same person, with a retro analog and digital mood. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Keep the same outfit as in the photo in all three frames, adding brown-toned accessories only if the outfit has none: a cap, oversized amber-tinted rectangular sunglasses and wired earphones. Top left frame: a reflection in a shop window, the person holding a phone in front of the face, with layered ghosting, overlapping architecture and slight curved distortion. Top right frame: a close, downward-angled ultra-wide portrait on a cobblestone street, the person leaning forward with hands in pockets and a playful pout, the stones radiating from the lens distortion. Bottom right frame: an intimate overhead selfie in soft overcast light, holding a drink, with a faint digital grid and a thin square face-tracking frame overlay. Add a translucent minimal music player widget with cover art, a timeline and playback controls showing an invented song title, plus subtle cursor-like frame lines and rectangular highlights. Palette of warm ambers, washed neutrals, soft greys and muted browns; textures of reflective glass, wool plaid, polished leather and stone pavement. No stickers, no extra people, no neon colors, no sci-fi elements, no logos.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G8XiFR2WYAAeyId?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/xmliisu/status/2001254201611964524",
+   "author": "@xmliisu",
+   "likes": 2220
+  },
+  {
+   "id": "through-decades",
+   "category": "portrait",
+   "title_ru": "Сквозь эпохи",
+   "title_en": "Through the decades",
+   "desc_ru": "Шесть ваших портретов в стиле разных десятилетий.",
+   "desc_en": "Six portraits of you styled in different decades.",
+   "prompt": "Using the uploaded photo, create a single image with a neat grid of six portraits of the same person, styled in six decades: the 1950s, 1960s, 1970s, 1980s, 1990s and 2000s. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. In each portrait change only the hairstyle, makeup, clothing, accessories, background and photo look to match that decade, with authentic period photography (film grain, color tone and print quality of the era). Put a small, clean label with the decade under each portrait and a short heading at the top: \"Through the Decades\". Consistent framing from the chest up in every cell.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G0AqLgPX0AAbpYr?format=jpg&name=small",
+    "https://pbs.twimg.com/media/G0AngzVaUAANIfS?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/GeminiApp/status/1963615829708132611",
+   "author": "@GeminiApp",
+   "likes": 2196
+  },
+  {
+   "id": "restore-colorize",
+   "category": "restore",
+   "title_ru": "Раскраска старого фото",
+   "title_en": "Colorize old photo",
+   "desc_ru": "Старое фото очищается от царапин и аккуратно раскрашивается.",
+   "desc_en": "An old photo is cleaned of scratches and gently colorized.",
+   "prompt": "Using the uploaded photo, restore and enhance this old damaged photograph. Remove scratches, stains, dust and noise, and reconstruct faded or torn areas while preserving every original detail. Sharpen slightly for clarity but keep it realistic. Apply natural, era-appropriate colors to skin, hair and clothing, and a soft, balanced background color that is not too striking. Keep the composition, poses and every person's face and features exactly as in the original so they stay fully recognizable. The result should look like the same old photo, realistically restored and colorized, respecting its original appearance.",
+   "examples": [
+    "https://pbs.twimg.com/media/HMdDcogawAAMcoB?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/eyishazyer/status/2073859462239035426",
+   "author": "@eyishazyer",
+   "likes": 2121
+  },
+  {
+   "id": "character-sheet",
+   "category": "collage",
+   "title_ru": "Лист персонажа",
+   "title_en": "Character sheet",
+   "desc_ru": "Вы с трёх сторон, ракурсы головы и детали образа на одном листе.",
+   "desc_en": "You from three sides, head angles and outfit details on one sheet.",
+   "prompt": "Using the uploaded photo, create a clean, minimalist, high-definition character turnaround reference sheet of this person on a pure white background, like a professional game-art modeling sheet or fashion design board. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Keep the same outfit, body shape and proportions as in the photo; if the photo shows only part of the body, complete the outfit in a matching, plausible way. Left side, the main area: three full-body standing views (front, left side, back), arms relaxed at the sides, eye-level camera, neutral studio light, no perspective distortion. Upper right: six neat head-angle references (front, slightly from above, back of the head, left profile, right profile, three-quarter view) with consistent features and visible hair parting. Lower right: a clean grid of six close-ups: top fabric texture, lower garment, tailoring detail, skin texture, eyes, and the shoes. Landscape layout, generous white space, sharp edges, realistic materials, everything perfectly consistent. No text, no logos, no watermark, no props, no interface elements.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/HEUR9UgbsAA_x1o?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/underwoodxie96/status/2037054268792857029",
+   "author": "@underwoodxie96",
+   "likes": 2021
+  },
+  {
+   "id": "angles-grid",
+   "category": "collage",
+   "title_ru": "Сетка ракурсов",
+   "title_en": "Angles grid",
+   "desc_ru": "Ваша сцена с девяти разных ракурсов в сетке 3x3.",
+   "desc_en": "Your scene from nine different angles in a 3x3 grid.",
+   "prompt": "Using the uploaded photo, create a 3x3 grid showing the same scene from nine different camera angles: for example wide shot, close-up, from above, from below, from the left, from the right, from behind, over the shoulder and a three-quarter view. Keep the same place, lighting, time of day, objects and people in every frame; any person must keep exactly the same face, features, hairstyle and outfit as in the photo. Each cell is a realistic photograph, separated by thin white gutters. No text.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G7Vc2yTXcAAyhNN?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/NanoBanana/status/1996604581313220931",
+   "author": "@NanoBanana",
+   "likes": 1979
+  },
+  {
+   "id": "photobooth",
+   "category": "photoshoot",
+   "title_ru": "Фотобудка",
+   "title_en": "Photo booth",
+   "desc_ru": "Россыпь чёрно-белых снимков из фотобудки с вами.",
+   "desc_en": "A pile of black-and-white photo booth prints of you.",
+   "prompt": "Using the uploaded photo, create a top-down shot of a messy collage of analog photo booth prints scattered on a dark fabric or textured table: vertical strips of four frames mixed with single prints, overlapping and rotated at random angles, with thin white borders and soft shadows between the layers; the edges of the pile slightly blurred, the central prints in focus. Every print shows the same person or people from the uploaded photo, in the same casual outfit. Keep the face, facial features, skin tone, hairstyle and identity of every person exactly as in the photo so they stay fully recognizable. Fun, chaotic, candid expressions and poses: laughing hard, throwing the head back, sticking tongues out, playful yelling, making faces, hugging or squeezing cheeks together if there are two people. Black-and-white film with a warm tint, high contrast, direct harsh flash with deep shadows, grain, soft-focus edges, dust specks, light scratches, flash glare and slight motion blur in some frames. Tight, slightly tilted close-ups. Mood: wild, fun, spontaneous, like friends dumped all their photo booth memories on a bed.",
+   "model": "google/gemini-nano-banana-2.1",
+   "examples": [
+    "https://pbs.twimg.com/media/G68vzKRXEAANFSk?format=jpg&name=small"
+   ],
+   "source_url": "https://x.com/gizakdag/status/1994866032771830117",
+   "author": "@gizakdag",
+   "likes": 1915
+  }
+ ]
 }
