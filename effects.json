@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-09",
+  "categories": [
+    { "id": "portrait", "title_ru": "Портреты", "title_en": "Portraits" },
+    { "id": "style", "title_ru": "Стили", "title_en": "Styles" },
+    { "id": "fun", "title_ru": "Весёлое", "title_en": "Fun" }
+  ],
+  "effects": [
+    {
+      "id": "studio-portrait",
+      "category": "portrait",
+      "title_ru": "Студийный портрет",
+      "title_en": "Studio portrait",
+      "desc_ru": "Мягкий студийный свет, чистый фон, лицо остаётся вашим.",
+      "desc_en": "Soft studio light, clean backdrop, your face stays the same.",
+      "prompt": "Turn this photo into a professional studio portrait: soft key light, subtle rim light, seamless warm grey backdrop, natural skin texture. Keep the person's face, identity, hairstyle and expression exactly the same.",
+      "examples": [],
+      "source_url": "",
+      "author": "",
+      "likes": 0
+    },
+    {
+      "id": "watercolor",
+      "category": "style",
+      "title_ru": "Акварель",
+      "title_en": "Watercolor",
+      "desc_ru": "Фото превращается в акварельный рисунок на бумаге.",
+      "desc_en": "Your photo becomes a watercolor painting on paper.",
+      "prompt": "Repaint this photo as a delicate watercolor illustration on textured cotton paper, loose brush strokes, soft color bleeds, white paper showing through. Keep the composition and the people recognizable.",
+      "model": "openai/gpt-image-2.6-flare",
+      "examples": [],
+      "source_url": "",
+      "author": "",
+      "likes": 0
+    },
+    {
+      "id": "figurine",
+      "category": "fun",
+      "title_ru": "Коллекционная фигурка",
+      "title_en": "Collectible figurine",
+      "desc_ru": "Человек с фото становится фигуркой на столе рядом с коробкой.",
+      "desc_en": "The person becomes a figurine on a desk next to its box.",
+      "prompt": "Create a photorealistic 1/7 scale collectible figurine of the person in this photo, standing on a round clear acrylic base on a wooden desk, with its colorful retail box in the background. Keep the face and outfit faithful to the photo.",
+      "model": "google/gemini-nano-banana-2.1",
+      "examples": [],
+      "source_url": "",
+      "author": "",
+      "likes": 0
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проявка: эффекты для фото</title>
+<meta name="description" content="Выберите эффект, загрузите фото и получите обработанную картинку.">
+<meta name="theme-color" content="#2433E8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --table:#2433E8;      /* ультрамарин: стол, на котором лежат отпечатки */
+  --table-deep:#1A23B8;
+  --paper:#FFFDF7;      /* бумага отпечатка */
+  --ink:#121436;        /* текст на бумаге */
+  --pink:#FF5FA8;       /* действие */
+  --yolk:#FFD43B;       /* свой промпт, отметки */
+  --muted:#6B6E99;
+  --r-print:6px;
+  --r-btn:999px;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--table);color:#fff;font:16px/1.5 var(--body);
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:18px 18px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hidden{display:none!important}
+
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:rgba(36,51,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}
+.logo{font:800 20px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow:inset -5px -4px 0 var(--yolk)}
+.pill{border:1.5px solid rgba(255,255,255,.45);border-radius:var(--r-btn);padding:5px 11px;font-size:13px;font-weight:500;white-space:nowrap;background:none}
+.pill b{color:var(--yolk)}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.45);border-radius:var(--r-btn);overflow:hidden}
+.lang button{border:0;background:none;padding:5px 10px;font-size:13px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:var(--table)}
+
+/* заголовок каталога */
+.hero{padding:26px 0 8px}
+.hero h1{font:800 clamp(34px,9.5vw,76px)/.95 var(--display);letter-spacing:-.035em;margin:0;max-width:11ch}
+.hero p{margin:14px 0 0;max-width:38ch;color:rgba(255,255,255,.82);font-size:17px}
+
+/* чипы */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid rgba(255,255,255,.5);background:none;border-radius:var(--r-btn);padding:8px 15px;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--yolk);border-color:var(--yolk);color:var(--ink)}
+
+/* сетка отпечатков */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:16px 0 48px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.print{position:relative;display:block;background:var(--paper);color:var(--ink);border-radius:var(--r-print);padding:8px 8px 12px;text-align:left;border:0;width:100%;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 24px -12px rgba(8,10,80,.55);transform:rotate(var(--tilt,0deg));transition:transform .18s ease}
+.print:hover{transform:rotate(0deg) translateY(-3px)}
+.print:nth-child(4n+1){--tilt:-1.2deg}.print:nth-child(4n+2){--tilt:.9deg}.print:nth-child(4n+3){--tilt:-.5deg}.print:nth-child(4n){--tilt:1.3deg}
+.shot{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:#E9E6F5}
+.shot img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;font:800 clamp(15px,4.4vw,22px)/1.02 var(--display);letter-spacing:-.02em;color:#fff;overflow:hidden;word-break:break-word;hyphens:auto}
+.ph::before{content:"";position:absolute;inset:0;background:var(--phbg);z-index:0}
+.ph span{position:relative}
+.print h3{font:700 15px/1.25 var(--body);margin:10px 2px 2px;overflow-wrap:anywhere}
+.by{display:inline-block;font-size:13px;color:var(--muted);margin:0 2px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.by:hover{color:var(--table);text-decoration:underline}
+.hit{position:absolute;inset:0;z-index:3;border-radius:var(--r-print)}
+.by{position:relative;z-index:4}
+.print.own{background:var(--yolk)}
+.own .shot{background:transparent;border:2px dashed rgba(18,20,54,.35);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:12px;text-align:center}
+.own .shot svg{width:44px;height:44px}
+.own .shot span{font:800 18px/1.05 var(--display);letter-spacing:-.02em}
+.own .by{color:rgba(18,20,54,.7);white-space:normal}
+.empty{grid-column:1/-1;padding:30px 0;color:rgba(255,255,255,.8)}
+
+/* экран эффекта */
+.view{padding:18px 0 60px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font-weight:700;padding:6px 0;margin-bottom:10px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 16px 22px;box-shadow:0 24px 50px -24px rgba(8,10,80,.6)}
+@media (min-width:900px){.sheet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;padding:28px}}
+.sheet h2{font:800 clamp(26px,6.6vw,40px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 8px;overflow-wrap:anywhere}
+.desc{margin:0 0 6px;color:#3A3D66;max-width:46ch}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:var(--table);font-weight:500}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 6px;padding:0 16px 6px;scrollbar-width:thin}
+.reel figure{flex:0 0 78%;max-width:340px;margin:0;scroll-snap-align:start;aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;background:#E9E6F5}
+.reel figure:only-child{flex-basis:100%}
+.reel img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.reel{margin:16px 0 0;padding:0 0 6px}}
+.side{scroll-margin-top:70px}
+.side h4{font:700 15px/1.3 var(--body);margin:20px 0 8px}
+.side h4:first-child{margin-top:4px}
+.drop{position:relative;display:flex;align-items:center;gap:14px;border:2px dashed #C9C6E6;border-radius:12px;padding:14px;cursor:pointer;min-height:84px}
+.drop:hover{border-color:var(--table)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop .thumb{width:56px;height:56px;border-radius:8px;flex:none;background:var(--table) center/cover;display:flex;align-items:center;justify-content:center;color:#fff}
+.drop strong{display:block}
+.drop small{color:var(--muted)}
+textarea{width:100%;min-height:120px;resize:vertical;border:2px solid #C9C6E6;border-radius:12px;padding:12px;background:#fff;color:var(--ink);line-height:1.45}
+textarea:focus{border-color:var(--table);outline:none}
+.count{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+.models{display:grid;gap:8px}
+.model{display:flex;align-items:center;gap:12px;border:2px solid #E1DFF2;border-radius:12px;padding:10px 12px;background:#fff;text-align:left;width:100%}
+.model .dot{width:18px;height:18px;border-radius:50%;border:2px solid #B9B6DA;flex:none}
+.model[aria-checked=true]{border-color:var(--table)}
+.model[aria-checked=true] .dot{border:6px solid var(--table)}
+.model b{display:block;font-size:15px}
+.model small{display:block;color:var(--muted);font-size:12px}
+.model em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;background:var(--yolk);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.go{display:block;width:100%;margin-top:18px;border:0;border-radius:var(--r-btn);padding:16px;background:var(--pink);color:#fff;font:800 17px/1 var(--display);letter-spacing:-.01em;box-shadow:0 6px 0 #C93C80}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #C93C80}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.left{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.msg{margin-top:12px;border-radius:10px;padding:11px 13px;font-size:14px;background:#FFE7F2;color:#8A1350}
+.msg.info{background:#EEF0FF;color:#26307A}
+
+/* ожидание */
+.wait{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 8px}
+.tray{width:120px;height:150px;border-radius:6px;background:#fff;padding:8px 8px 26px;box-shadow:0 10px 20px -10px rgba(8,10,80,.5);transform:rotate(-3deg)}
+.tray div{width:100%;height:100%;border-radius:2px;background:linear-gradient(135deg,#3A2E6E,#2433E8 45%,#FF5FA8);animation:develop 3.2s ease-in-out infinite alternate}
+@keyframes develop{from{filter:grayscale(1) brightness(.35)}to{filter:none}}
+.wait strong{font:800 18px/1.2 var(--display)}
+.wait p{margin:0;color:var(--muted);font-size:14px;max-width:30ch}
+@media (prefers-reduced-motion:reduce){.tray div{animation:none}.print{transition:none}}
+
+/* результат */
+.result .frame{position:relative;border-radius:10px;overflow:hidden;background:#E9E6F5;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.result .frame img{width:100%;max-height:70vh;object-fit:contain;background:#E9E6F5}
+.seg{display:flex;background:#EEF0FF;border-radius:999px;padding:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px;font-weight:700;color:#3A3D66}
+.seg button[aria-pressed=true]{background:var(--table);color:#fff}
+.row{display:flex;gap:10px;margin-top:6px}
+.row .go{margin-top:0;flex:1.4}
+.ghost{flex:1;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:var(--r-btn);padding:14px;font-weight:700}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+footer{padding:24px 0 40px;font-size:13px;color:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#/" aria-label="home"><i aria-hidden="true"></i><span data-t="brand">Проявка</span></a>
+    <span class="pill hidden" id="quota"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="catalog">
+    <div class="hero">
+      <h1 data-t="h1">Ваше фото в новом образе</h1>
+      <p data-t="lead">Выберите эффект, загрузите снимок и через минуту скачайте готовую картинку.</p>
+    </div>
+    <div class="chips" id="chips" role="group"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="effect" class="view hidden" aria-live="polite"></section>
+</main>
+
+<footer class="wrap"><span data-t="foot">Примеры эффектов показаны из постов авторов в X. Нажмите на имя автора, чтобы открыть исходный пост.</span></footer>
+
+<script>
+const API = "https://pomoshnik.jagser.deno.net"; // адрес прослойки, например https://example.deno.dev (без /photo)
+
+const T = {
+  ru: {
+    brand: "Проявка", h1: "Ваше фото в новом образе", lead: "Выберите эффект, загрузите снимок и через минуту скачайте готовую картинку.",
+    all: "Все", own_title: "Свой промпт", own_sub: "Опишите, что сделать с фото", own_desc: "Напишите своими словами, что поменять на фото. Можно по-русски или по-английски.",
+    own_card: "Опишите эффект сами", back: "Каталог", examples: "Примеры", photo: "Ваше фото", pick: "Сфотографировать или выбрать", pick_sub: "JPEG, PNG или WebP", change: "Заменить фото",
+    model: "Нейросеть", prompt: "Что сделать с фото", prompt_ph: "Например: сделай из меня героя комикса в стиле 90-х, яркие цвета, крупный растр",
+    go: "Обработать", left: n => `Сегодня осталось бесплатно: ${n}`, quota: n => `<b>${n}</b> на сегодня`,
+    wait: "Проявляем фото", wait_p: "Обычно это занимает от 20 секунд до 2 минут. Не закрывайте страницу.", sec: s => `${s} с`,
+    before: "До", after: "После", hold: "Удерживайте картинку, чтобы увидеть исходник", download: "Скачать", again: "Ещё раз",
+    from: "Пост автора", rec: "советуем", no_api: "Обработка пока недоступна: сервис настраивается. Каталог можно смотреть уже сейчас.",
+    net: "Нет связи с сервисом. Проверьте интернет и попробуйте ещё раз.", need_photo: "Сначала добавьте фото.", need_prompt: "Напишите, что сделать с фото.",
+    bad_file: "Не получилось открыть это фото. Попробуйте JPEG или PNG.", empty: "В этой категории пока пусто.", none_left: "На сегодня бесплатные обработки закончились. Приходите завтра.",
+    foot: "Примеры эффектов показаны из постов авторов в X. Нажмите на имя автора, чтобы открыть исходный пост.", loading_cat: "Загружаем каталог…", cat_err: "Каталог не загрузился. Обновите страницу.",
+    models: { "bytedance-seed/seedream-5-5": ["Быстрая", "Быстро и недорого, хороша для стилей"], "google/gemini-nano-banana-2.1": ["Точная", "Бережнее всех сохраняет лицо"], "openai/gpt-image-2.6-flare": ["Художник", "Смелые стили и надписи"] },
+  },
+  en: {
+    brand: "Develop", h1: "Your photo, reimagined", lead: "Pick an effect, upload a photo and download the result in about a minute.",
+    all: "All", own_title: "Your own prompt", own_sub: "Describe what to do with the photo", own_desc: "Describe in your own words what to change in the photo.",
+    own_card: "Describe your own effect", back: "Catalog", examples: "Examples", photo: "Your photo", pick: "Take or choose a photo", pick_sub: "JPEG, PNG or WebP", change: "Change photo",
+    model: "Model", prompt: "What to do with the photo", prompt_ph: "For example: turn me into a 90s comic book hero, bold colors, big halftone dots",
+    go: "Process", left: n => `Free edits left today: ${n}`, quota: n => `<b>${n}</b> left today`,
+    wait: "Developing your photo", wait_p: "This usually takes 20 seconds to 2 minutes. Keep this page open.", sec: s => `${s} s`,
+    before: "Before", after: "After", hold: "Press and hold the picture to see the original", download: "Download", again: "Try again",
+    from: "Author's post", rec: "recommended", no_api: "Processing is not available yet: the service is being set up. You can browse the catalog now.",
+    net: "Can't reach the service. Check your connection and try again.", need_photo: "Add a photo first.", need_prompt: "Write what to do with the photo.",
+    bad_file: "Couldn't open this photo. Try a JPEG or PNG.", empty: "Nothing in this category yet.", none_left: "You've used today's free edits. Come back tomorrow.",
+    foot: "Effect examples are shown from the authors' posts on X. Tap an author's name to open the original post.", loading_cat: "Loading catalog…", cat_err: "The catalog didn't load. Refresh the page.",
+    models: { "bytedance-seed/seedream-5-5": ["Quick", "Fast and cheap, good for styles"], "google/gemini-nano-banana-2.1": ["Precise", "Keeps faces most faithfully"], "openai/gpt-image-2.6-flare": ["Artist", "Bold styles and lettering"] },
+  },
+};
+const MODELS = [
+  { id: "bytedance-seed/seedream-5-5", vendor: "Seedream 5.5" },
+  { id: "google/gemini-nano-banana-2.1", vendor: "Nano Banana 2.1" },
+  { id: "openai/gpt-image-2.6-flare", vendor: "GPT Image 2.6 Flare" },
+];
+const PH_BG = ["linear-gradient(150deg,#FF5FA8,#7B2FF7)", "linear-gradient(150deg,#FFB01F,#FF4F4F)", "linear-gradient(150deg,#14C4B4,#2433E8)", "linear-gradient(150deg,#7B2FF7,#121436)", "linear-gradient(150deg,#2BD46A,#0E7C86)"];
+const API_ON = !/^__/.test(API) && /^https?:\/\//.test(API);
+const MAX_SIDE = 1536;
+
+let lang = localStorage.getItem("lang") || ((navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en");
+let cat = { categories: [], effects: [] };
+let filter = "all";
+let quotaLeft = null;
+const state = { photo: null, model: MODELS[0].id, busy: false, result: null, timer: null };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const t = k => T[lang][k];
+const tl = (o, k) => o[`${k}_${lang}`] || o[`${k}_${lang === "ru" ? "en" : "ru"}`] || "";
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const ph = (title, id) => `<div class="ph" style="--phbg:${PH_BG[hash(id) % PH_BG.length]}"><span>${esc(title)}</span></div>`;
+// картинка из X: при ошибке исчезает, под ней остаётся заглушка
+const xImg = (src, alt) => safeUrl(src) ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+
+function setLang(l) {
+  lang = l; localStorage.setItem("lang", l);
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
+  document.title = l === "ru" ? "Проявка: эффекты для фото" : "Develop: photo effects";
+  renderQuota(); renderCatalog(); route();
+}
+
+function renderQuota() {
+  const q = $("#quota");
+  if (quotaLeft == null) { q.classList.add("hidden"); return; }
+  q.innerHTML = t("quota")(quotaLeft); q.classList.remove("hidden");
+}
+
+function renderCatalog() {
+  const chips = [{ id: "all", t: t("all") }, ...cat.categories.map(c => ({ id: c.id, t: tl(c, "title") }))];
+  $("#chips").innerHTML = chips.map(c => `<button class="chip" type="button" data-f="${esc(c.id)}" aria-pressed="${c.id === filter}">${esc(c.t)}</button>`).join("");
+  const list = cat.effects.filter(e => filter === "all" || e.category === filter);
+  const own = `<article class="print own"><a class="hit" href="#/custom" aria-label="${esc(t("own_title"))}"></a>
+      <div class="shot"><svg viewBox="0 0 48 48" fill="none" stroke="#121436" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 38l4-12L32 8l8 8-18 18-12 4zM28 12l8 8"/></svg><span>${esc(t("own_card"))}</span></div>
+      <h3>${esc(t("own_title"))}</h3><span class="by">${esc(t("own_sub"))}</span></article>`;
+  const cards = list.map(e => {
+    const title = tl(e, "title");
+    const handle = e.author ? "@" + String(e.author).replace(/^@/, "") : "";
+    const src = safeUrl(e.source_url);
+    return `<article class="print"><a class="hit" href="#/e/${encodeURIComponent(e.id)}" aria-label="${esc(title)}"></a>
+      <div class="shot">${ph(title, e.id)}${xImg(e.examples?.[0], title)}</div>
+      <h3>${esc(title)}</h3>${handle && src ? `<a class="by" href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(handle)}</a>` : handle ? `<span class="by">${esc(handle)}</span>` : ""}</article>`;
+  }).join("");
+  $("#grid").innerHTML = (filter === "all" ? own : "") + cards + (list.length || filter === "all" ? "" : `<p class="empty">${esc(t("empty"))}</p>`);
+}
+
+function route() {
+  const h = location.hash;
+  const m = /^#\/e\/(.+)$/.exec(h);
+  if (m || h === "#/custom") {
+    const eff = m ? cat.effects.find(e => e.id === decodeURIComponent(m[1])) : null;
+    if (m && !eff) { if (cat.effects.length) location.hash = "#/"; return; }
+    $("#catalog").classList.add("hidden"); $("#effect").classList.remove("hidden");
+    if (state.effectKey !== h) { state.effectKey = h; state.result = null; state.msg = null; state.model = (eff && MODELS.some(x => x.id === eff.model)) ? eff.model : MODELS[0].id; window.scrollTo(0, 0); }
+    renderEffect(eff);
+  } else {
+    state.effectKey = null;
+    $("#effect").classList.add("hidden"); $("#catalog").classList.remove("hidden");
+  }
+}
+
+function renderEffect(eff) {
+  const custom = !eff;
+  const title = custom ? t("own_title") : tl(eff, "title");
+  const desc = custom ? t("own_desc") : tl(eff, "desc");
+  const handle = eff?.author ? "@" + String(eff.author).replace(/^@/, "") : "";
+  const src = safeUrl(eff?.source_url);
+  const ex = (eff?.examples || []).filter(safeUrl);
+  const reel = custom ? "" : `<div class="reel" aria-label="${esc(t("examples"))}">${ex.length
+    ? ex.map((u, i) => `<figure>${ph(title, eff.id + i)}${xImg(u, title)}</figure>`).join("")
+    : `<figure>${ph(title, eff.id)}</figure>`}</div>`;
+  const left = quotaLeft != null ? `<div class="left">${esc(t("left")(quotaLeft))}</div>` : "";
+  let side;
+  if (state.busy) {
+    side = `<div class="wait" role="status"><div class="tray"><div></div></div><strong>${esc(t("wait"))}</strong><p>${esc(t("wait_p"))}</p><p id="elapsed">${esc(t("sec")(state.elapsed || 0))}</p></div>`;
+  } else if (state.result) {
+    side = `<div class="result"><div class="frame" id="frame"><img id="resimg" src="${esc(state.result)}" alt="${esc(title)}"></div>
+      <div class="seg" role="group"><button type="button" data-ba="before" aria-pressed="false">${esc(t("before"))}</button><button type="button" data-ba="after" aria-pressed="true">${esc(t("after"))}</button></div>
+      <div class="row"><button class="go" type="button" id="dl">${esc(t("download"))}</button><button class="ghost" type="button" id="again">${esc(t("again"))}</button></div>
+      <div class="hint">${esc(t("hold"))}</div>${left}</div>`;
+  } else {
+    const thumb = state.photo ? `<span class="thumb" style="background-image:url('${state.photo}')"></span>` : `<span class="thumb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>`;
+    side = `<h4>${esc(t("photo"))}</h4>
+      <label class="drop">${thumb}<span><strong>${esc(state.photo ? t("change") : t("pick"))}</strong><small>${esc(t("pick_sub"))}</small></span><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/*"></label>
+      ${custom ? `<h4><label for="prompt">${esc(t("prompt"))}</label></h4><textarea id="prompt" maxlength="2000" placeholder="${esc(t("prompt_ph"))}">${esc(state.prompt || "")}</textarea><div class="count" id="count">${(state.prompt || "").length} / 2000</div>` : ""}
+      <h4>${esc(t("model"))}</h4>
+      <div class="models" role="radiogroup">${MODELS.map(m => { const [n, d] = t("models")[m.id]; return `<button type="button" class="model" role="radio" data-m="${m.id}" aria-checked="${state.model === m.id}"><span class="dot"></span><span><b>${esc(n)}</b><small>${esc(d)}. ${esc(m.vendor)}</small></span>${eff?.model === m.id ? `<em>${esc(t("rec"))}</em>` : ""}</button>`; }).join("")}</div>
+      <button class="go" type="button" id="go" ${quotaLeft === 0 ? "disabled" : ""}>${esc(t("go"))}</button>${left}
+      ${state.msg ? `<div class="msg ${state.msg.info ? "info" : ""}" role="alert">${esc(state.msg.text)}</div>` : ""}`;
+  }
+  $("#effect").innerHTML = `<button class="back" type="button" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>${esc(t("back"))}</button>
+    <div class="sheet"><div><h2>${esc(title)}</h2><p class="desc">${esc(desc)}</p>
+      ${handle ? `<div class="src">${esc(t("from"))}: ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(handle)}</a>` : esc(handle)}</div>` : ""}${reel}</div>
+      <div class="side">${side}</div></div>`;
+  bindEffect(eff);
+  if (state.busy || state.result) {
+    const sd = document.querySelector(".side");
+    if (sd && sd.getBoundingClientRect().top > window.innerHeight * 0.6) sd.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+}
+
+function bindEffect(eff) {
+  $("#back").onclick = () => { if (history.length > 1 && state.cameFromCatalog) history.back(); else location.hash = "#/"; };
+  const file = $("#file");
+  if (file) file.onchange = async () => {
+    const f = file.files[0]; if (!f) return;
+    try { state.photo = await shrink(f); state.msg = null; } catch { state.msg = { text: t("bad_file") }; }
+    renderEffect(eff);
+  };
+  const pr = $("#prompt");
+  if (pr) pr.oninput = () => { state.prompt = pr.value; $("#count").textContent = `${pr.value.length} / 2000`; if (state.msg) { state.msg = null; document.querySelector(".msg")?.remove(); } };
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { state.model = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-checked", x === b)); });
+  const go = $("#go"); if (go) go.onclick = () => run(eff);
+  const img = $("#resimg");
+  if (img) {
+    const show = which => { img.src = which === "before" ? state.photo : state.result; document.querySelectorAll("[data-ba]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ba === which)); };
+    document.querySelectorAll("[data-ba]").forEach(b => b.onclick = () => show(b.dataset.ba));
+    const fr = $("#frame");
+    fr.onpointerdown = () => show("before"); fr.onpointerup = fr.onpointerleave = fr.onpointercancel = () => show("after");
+    fr.oncontextmenu = e => e.preventDefault();
+    $("#dl").onclick = () => download(state.result, eff ? eff.id : "custom");
+    $("#again").onclick = () => { state.result = null; renderEffect(eff); };
+  }
+}
+
+// уменьшаем до 1536 px по длинной стороне, JPEG 0.9
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+    return c.toDataURL("image/jpeg", 0.9);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function run(eff) {
+  const custom = !eff;
+  if (!state.photo) { state.msg = { text: t("need_photo") }; return renderEffect(eff); }
+  if (custom && !(state.prompt || "").trim()) { state.msg = { text: t("need_prompt") }; return renderEffect(eff); }
+  if (!API_ON) { state.msg = { text: t("no_api"), info: true }; return renderEffect(eff); }
+  state.busy = true; state.msg = null; state.elapsed = 0; renderEffect(eff);
+  const t0 = Date.now();
+  state.timer = setInterval(() => { state.elapsed = Math.round((Date.now() - t0) / 1000); const el = $("#elapsed"); if (el) el.textContent = t("sec")(state.elapsed); }, 1000);
+  const body = { model: state.model, image: state.photo, lang };
+  if (custom) body.prompt = state.prompt.trim(); else body.effectId = eff.id;
+  try {
+    const r = await fetch(API.replace(/\/+$/, "") + "/photo/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout ? AbortSignal.timeout(185000) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (typeof d.left === "number") { quotaLeft = d.left; renderQuota(); }
+    if (r.ok && d.image) state.result = d.image;
+    else state.msg = { text: d.message || t("net") };
+  } catch { state.msg = { text: t("net") }; }
+  clearInterval(state.timer); state.busy = false;
+  route();
+}
+
+async function download(src, name) {
+  const fname = `${name}-${Date.now()}.${/png/.test(src.slice(0, 30)) ? "png" : "jpg"}`;
+  let href = src, tmp = null;
+  if (!src.startsWith("data:")) {
+    try { const b = await (await fetch(src)).blob(); href = tmp = URL.createObjectURL(b); } catch { window.open(src, "_blank", "noopener"); return; }
+  }
+  const a = document.createElement("a"); a.href = href; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+  if (tmp) setTimeout(() => URL.revokeObjectURL(tmp), 5000);
+}
+
+async function loadQuota() {
+  if (!API_ON) return;
+  try { const r = await fetch(API.replace(/\/+$/, "") + "/photo/quota"); const d = await r.json(); if (typeof d.left === "number") { quotaLeft = d.left; renderQuota(); } } catch { /* тихо */ }
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$("#chips").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; renderCatalog(); };
+let lastHash = location.hash;
+window.addEventListener("hashchange", () => { state.cameFromCatalog = !/^#\/(e\/|custom)/.test(lastHash); lastHash = location.hash; route(); });
+
+(async () => {
+  $("#grid").innerHTML = `<p class="empty">${esc(t("loading_cat"))}</p>`;
+  setLang(lang);
+  try {
+    const r = await fetch("effects.json", { cache: "no-cache" });
+    cat = await r.json();
+    cat.effects = (cat.effects || []).filter(e => e && e.id);
+    cat.categories = (cat.categories || []).filter(c => cat.effects.some(e => e.category === c.id));
+    cat.effects.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+  } catch { $("#grid").innerHTML = `<p class="empty">${esc(t("cat_err"))}</p>`; return; }
+  renderCatalog(); route(); loadQuota();
+})();
+</script>
+</body>
+</html>
